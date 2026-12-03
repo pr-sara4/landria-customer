@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import * as Location from 'expo-location';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
 import { Redirect, router, useFocusEffect } from 'expo-router';
 import { useSession } from '../lib/session';
@@ -11,6 +12,15 @@ export default function HomeScreen() {
   const [orders, setOrders] = useState<CustomerOrder[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  useEffect(() => {
+    if (!profile) return;
+    (async () => {
+      const current = await Location.getForegroundPermissionsAsync();
+      if (!current.granted && current.canAskAgain) {
+        await Location.requestForegroundPermissionsAsync();
+      }
+    })().catch(() => undefined);
+  }, [profile?.id]);
   const refresh = useCallback(async () => {
     setBusy(true); setError('');
     try { setOrders(await loadOrders()); } catch (e) { setError(errorMessage(e)); }
