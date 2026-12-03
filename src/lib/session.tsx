@@ -42,9 +42,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   async function register(phoneInput: string, nameInput: string) {
-    const phone = phoneInput.replace(/[\\s()-]/g, '');
+    const phone = phoneInput.replace(/[\s()-]/g, '');
     const name = nameInput.trim();
-    if (!/^\\+[1-9]\\d{7,14}$/.test(phone)) return 'اكتب رقم الجوال بالصيغة الدولية، مثل +9665XXXXXXXX.';
+    if (!/^\+[1-9]\d{7,14}$/.test(phone)) return 'اكتب رقم الجوال بالصيغة الدولية، مثل +9665XXXXXXXX.';
     if (!name || name.length > 80) return 'اكتب اسمك (بحد أقصى 80 حرفًا).';
 
     const { data: authData, error: authError } = await supabase.auth.signInAnonymously();
